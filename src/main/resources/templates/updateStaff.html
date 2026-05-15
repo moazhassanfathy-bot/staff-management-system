@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Update Staff</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Update Staff</h1>
+
+<form action="/saveUpdate" method="post">
+
+    <input type="hidden"
+           name="id"
+           th:value="${staff.id}">
+
+    <input type="text"
+           name="staffName"
+           th:value="${staff.staffName}"
+           required>
+
+    <input type="text"
+           name="staffTitle"
+           th:value="${staff.staffTitle}"
+           required>
+
+    <input type="number"
+           name="staffSalary"
+           th:value="${staff.staffSalary}"
+           required>
+
+    <p th:if="${error}"
+       th:text="${error}"
+       class="error">
+    </p>
+
+    <button type="submit">
+        Save Update
+    </button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Details</title>
+    <link rel="stylesheet" th:href="@{./css/style.css}">
+</head>
+<body>
+<div style="text-align:right;">
+    <a href="/homePage" class="btn">🏠 Home</a>
+</div>
+<h1>Staff Details</h1>
+
+<table>
+
+    <tr>
+        <th>Staff Name</th>
+        <th>Staff Title</th>
+        <th>Staff Salary</th>
+    </tr>
+
+    <tr th:each="staff : ${staffList}">
+        <td th:text="${staff.staffName}"></td>
+        <td th:text="${staff.staffTitle}"></td>
+        <td th:text="${staff.staffSalary}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

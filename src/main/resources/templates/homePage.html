@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div class="logo">
+        Staff System
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/addNewStaff">Add Staff</a>
+
+        <a href="/staffDetails">View Staff</a>
+
+        <a href="/updatePage">Update Staff</a>
+
+    </div>
+
+</div>
+<div th:if="${success}"
+     class="message success-message"
+     th:text="${success}">
+</div>
+
+<div th:if="${error}"
+     class="message error-message"
+     th:text="${error}">
+</div>
+
+<div th:if="${warning}"
+     class="message warning-message"
+     th:text="${warning}">
+</div>
+
+<div th:if="${info}"
+     class="message info-message"
+     th:text="${info}">
+</div>
+
+<!-- CONTENT -->
+<div class="hero">
+
+    <h1>Staff Management System</h1>
+
+    <p>
+        A simple system to manage employees with full CRUD operations:
+        Add, View, Update, and Delete staff records efficiently.
+    </p>
+
+    <div class="cards">
+
+        <a href="/addNewStaff" class="card">
+
+            <h3>➕ Add Staff</h3>
+
+            <p>Add new employees easily</p>
+
+        </a>
+
+        <a href="/staffDetails" class="card">
+
+            <h3>📋 View Staff</h3>
+
+            <p>See all staff details</p>
+
+        </a>
+
+        <a href="/updatePage" class="card">
+
+            <h3>✏️ Update Staff</h3>
+
+            <p>Edit employee information</p>
+
+        </a>
+
+    </div>
+
+</div>
+<script>
+
+    setTimeout(() => {
+
+        const messages =
+            document.querySelectorAll(".message");
+
+        messages.forEach(message => {
+
+            message.style.opacity = "0";
+
+            setTimeout(() => {
+
+                message.style.display = "none";
+
+            }, 500);
+        });
+
+    }, 3000);
+
+</script>
+</body>
+</html>

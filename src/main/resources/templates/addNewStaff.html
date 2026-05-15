@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Staff</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div style="text-align:right;">
+    <a href="/homePage" class="btn">🏠 Home</a>
+</div>
+<h1>Add New Staff</h1>
+
+<form action="/addStaff" method="post">
+
+    <input type="text"
+           name="staffName"
+           placeholder="Enter Staff Name"
+           required>
+
+    <input type="text"
+           name="staffTitle"
+           placeholder="Enter Staff Title"
+           required>
+
+    <input type="number"
+           name="staffSalary"
+           placeholder="Enter Staff Salary"
+           required>
+    <p th:if="${error}"
+       th:text="${error}"
+       class="error">
+    </p>
+
+    <button type="submit">
+        Add Staff
+    </button>
+
+</form>
+
+</body>
+</html>

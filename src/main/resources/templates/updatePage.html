@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title> Update Page </title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<h1>Select Staff To Update</h1>
+
+<table>
+    <div style="text-align:right;">
+        <a href="/homePage" class="btn">🏠 Home</a>
+    </div>
+    <tr>
+        <th>Name</th>
+        <th>Title</th>
+        <th>Salary</th>
+        <th>Update</th>
+        <th>Delet</th>
+
+    </tr>
+
+    <tr th:each="staff : ${staffList}">
+
+        <td th:text="${staff.staffName}"></td>
+
+        <td th:text="${staff.staffTitle}"></td>
+
+        <td th:text="${staff.staffSalary}"></td>
+
+        <td>
+
+        <a th:href="@{/updateStaff/{id}(id=${staff.id})}">
+            Update
+        </a>
+        </td>
+        <td>
+
+
+                <a th:href="@{/deleteStaff/{id}(id=${staff.id})}">
+                    Delete
+                </a>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
